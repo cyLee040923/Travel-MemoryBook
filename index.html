@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Immersive Travel Memory Book</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'glow': '0 0 15px rgba(14, 165, 233, 0.5)',
+                    },
+                },
+            },
+        }
+    </script>
+    <script src="https://unpkg.com/marked@4.0.16/marked.min.js"></script>
+    <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/body-pix@2.2.0/dist/body-pix.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .page-transition {
+            transition: all 0.5s ease-in-out;
+        }
+        .tab {
+            position: relative;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+            color: #6B7280;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+        }
+        .tab:hover {
+            color: #0EA5E9;
+        }
+        .tab.active {
+            color: #0EA5E9;
+            border-bottom: 2px solid #0EA5E9;
+        }
+        .tab::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #0EA5E9;
+            transition: width 0.3s ease;
+        }
+        .tab:hover::after {
+            width: 100%;
+        }
+        .tab.active::after {
+            width: 100%;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-content {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-gray-100 min-h-screen font-sans">
+    <header class="relative overflow-hidden">
+        <div class="absolute inset-0 opacity-100">
+            <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+                <defs>
+                    <pattern id="pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M0 20 L40 20 M20 0 L20 40" stroke="white" stroke-width="1" fill="none"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="#0ea5e9"/>
+            </svg>
+        </div>
+        <div class="container mx-auto px-6 py-12 relative z-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-center text-white mb-4 tracking-tight">
+                <i class="fas fa-book-open mr-3"></i>AI Immersive Travel Memory Book
+            </h1>
+            <p class="text-center text-white text-opacity-90 max-w-2xl mx-auto">
+                Transform your travel memories into beautiful digital keepsakes with AI-powered tools
+            </p>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8 max-w-7xl page-transition">
+        <!-- Tabs Navigation -->
+        <div class="flex border-b border-gray-200 mb-6 justify-start overflow-x-auto rounded-lg bg-white shadow-soft p-1">
+            <div class="tab active flex items-center gap-2" data-tab="cover">
+                <i class="fas fa-book"></i>Cover Design
+            </div>
+            <div class="tab flex items-center gap-2" data-tab="photos">
+                <i class="fas fa-camera"></i>Photo Editing
+            </div>
+            <div class="tab flex items-center gap-2" data-tab="postcards">
+                <i class="fas fa-mail-bulk"></i>Digital Postcards
+            </div>
+            <div class="tab flex items-center gap-2" data-tab="contacts">
+                <i class="fas fa-address-book"></i>Contacts
+            </div>
+            <div class="tab flex items-center gap-2" data-tab="preview">
+                <i class="fas fa-eye"></i>Preview Book
+            </div>
+        </div>
+        
+        <!-- Tab Content -->
+        <div class="bg-white rounded-lg shadow-soft p-6 tab-content" id="tab-container">
+            <div class="flex justify-center items-center py-12">
+                <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary-500"></div>
+                <span class="ml-3 text-gray-600 ">Loading content...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-12 bg-gray-100 border-t border-gray-200">
+        <div class="container mx-auto px-6 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-600 text-sm">
+                    © 2025 AI Immersive Travel Memory Book
+                </p>
+                <div class="flex mt-4 md:mt-0">
+                    <button class="text-gray-600 hover:text-primary-500 mx-2">
+                        <i class="fas fa-question-circle"></i> Help
+                    </button>
+                    <button class="text-gray-600 hover:text-primary-500 mx-2">
+                        <i class="fas fa-save"></i> Save Project
+                    </button>
+                    <button class="text-gray-600 hover:text-primary-500 mx-2">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

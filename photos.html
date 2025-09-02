@@ -1,0 +1,133 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div>
+        <h2 class="text-xl font-semibold mb-4 text-gray-700 dark:text-gray-300">Edit Your Photos</h2>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2 ">Upload Photo</label>
+            <input type="file" id="photoUpload" accept="image/*" class="w-full p-2 border rounded text-base">
+        </div>
+        
+        <div class="mb-4">
+            <button id="removeBackground" class="bg-purple-600 text-white px-4 p-1 py-2 rounded hover:bg-purple-700 mr-2 disabled:opacity-50" disabled>
+                <i class="fas fa-cut mr-2"></i>Remove Background (AI)
+            </button>
+            <button id="convertToCartoon" class="bg-blue-600 text-white p-1 px-4 py-2 rounded hover:bg-blue-700 mr-2 disabled:opacity-50" disabled>
+                <i class="fas fa-paint-brush mr-2"></i>Cartoon Style (AI)
+            </button>
+            <button id="addDesign" class="bg-blue-600 text-white p-1 px-4 py-2 rounded hover:bg-blue-700 mr-2 disabled:opacity-50 " disabled>
+                <i class="fas fa-palette mr-2"></i>Add Filter Designs
+            </button>
+            <button id="resetPhoto" class="bg-gray-500 text-white p-1 px-4 py-2 rounded hover:bg-gray-600 disabled:opacity-50" disabled>
+                <i class="fas fa-undo mr-2"></i>Reset
+            </button>
+        </div>
+
+        <!-- Sticker -->
+        <div class="mb-4">
+            <h3 class="text-lg font-semibold mb-2 text-gray-700 dark:text-gray-300 flex items-center">
+                <i class="fas fa-sticky-note mr-2 text-yellow-500"></i>Your Stickers
+            </h3>
+            <div id="stickerCollection" class="grid grid-cols-4 gap-2 p-2 border rounded bg-gray-50 dark:bg-gray-800 min-h-[100px]">
+                <div class="flex items-center justify-center text-gray-400 text-sm col-span-4">
+                    <p>No stickers yet. Remove backgrounds to create stickers!</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2">Effects</label>
+            <div class="grid grid-cols-3 gap-2">
+                <button data-filter="none" class="filter-btn bg-white dark:bg-gray-700 p-2 border rounded hover:bg-gray-100 dark:hover:bg-gray-600 active">None</button>
+                <button data-filter="grayscale" class="filter-btn bg-white dark:bg-gray-700 p-2 border rounded hover:bg-gray-100 dark:hover:bg-gray-600">Grayscale</button>
+                <button data-filter="sepia" class="filter-btn bg-white dark:bg-gray-700 p-2 border rounded hover:bg-gray-100 dark:hover:bg-gray-600">Sepia</button>
+                <button data-filter="blur" class="filter-btn bg-white dark:bg-gray-700 p-2 border rounded hover:bg-gray-100 dark:hover:bg-gray-600">Blur</button>
+                <button data-filter="brightness" class="filter-btn bg-white dark:bg-gray-700 p-2 border rounded hover:bg-gray-100 dark:hover:bg-gray-600">Brightness</button>
+                <button data-filter="contrast" class="filter-btn bg-white dark:bg-gray-700 p-2 border rounded hover:bg-gray-100 dark:hover:bg-gray-600">Contrast</button>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <button id="saveEditedPhoto" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 disabled:opacity-50" disabled>
+                <i class="fas fa-save mr-2"></i>Save to Memory Book
+            </button>
+        </div>
+
+        <div class="mt-6 bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg text-sm">
+            <h3 class="font-semibold text-blue-800 dark:text-blue-300 flex items-center">
+                <i class="fas fa-info-circle mr-2"></i>About AI Background Removal
+            </h3>
+            <p class="mt-1 text-blue-700 dark:text-blue-200">
+                This feature uses TensorFlow.js and the BodyPix model to detect people in your photos and 
+                remove the background. For best results, use photos where people are clearly visible.
+            </p>
+        </div>
+
+    </div>
+    
+    <div>
+        <h2 class="text-xl font-semibold mb-4 text-gray-700 dark:text-gray-300">Photo Preview</h2>
+        <div class="flex justify-center items-center bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 h-80">
+            <div id="photoPreviewContainer" class="w-full h-full flex justify-center items-center">
+                <p class="text-gray-500">Upload a photo to edit</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="bgRemovalResultContainer" class="hidden mt-4 p-4 border rounded bg-white dark:bg-gray-800">
+        <h3 class="text-lg font-semibold mb-3 text-gray-700 dark:text-gray-300">Background Removal Result</h3>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Original</p>
+                <div class="aspect-square bg-gray-100 dark:bg-gray-700 rounded overflow-hidden">
+                    <img id="bgRemovalOriginal" class="w-full h-full object-contain" alt="Original image">
+                </div>
+            </div>
+            <div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Background Removed</p>
+                <div class="aspect-square bg-gray-100 dark:bg-gray-700 rounded overflow-hidden relative">
+                    <!-- Transparent background pattern (checkerboard) -->
+                    <div class="absolute inset-0 checkerboard-bg"></div>
+                    <img id="bgRemovalResultImg" class="w-full h-full object-contain relative z-10" alt="Background removed">
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-between">
+            <button id="useBgRemovedImage" class="bg-purple-600 text-white px-3 py-2 rounded hover:bg-purple-700">
+                <i class="fas fa-check mr-2"></i>Use This Image
+            </button>
+            <button id="saveAsSticker" class="bg-yellow-500 text-white px-3 py-2 rounded hover:bg-yellow-600">
+                <i class="fas fa-sticky-note mr-2"></i>Save as Sticker
+            </button>
+        </div>
+    </div>
+
+    <div id="cartoonResultContainer" class="hidden mt-4 p-4 border rounded bg-white dark:bg-gray-800">
+        <h3 class="text-lg font-semibold mb-3 text-gray-700 dark:text-gray-300">Cartoon Style Result</h3>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Original</p>
+                <div class="aspect-square bg-gray-100 dark:bg-gray-700 rounded overflow-hidden">
+                    <img id="cartoonOriginal" class="w-full h-full object-contain" alt="Original image">
+                </div>
+            </div>
+            <div>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Cartoon Style</p>
+                <div class="aspect-square bg-gray-100 dark:bg-gray-700 rounded overflow-hidden relative">
+                    <img id="cartoonResultImg" class="w-full h-full object-contain" alt="Cartoon style">
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-center">
+            <button id="useCartoonImage" class="bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700">
+                <i class="fas fa-check mr-2"></i>Use This Image
+            </button>
+        </div>
+    </div>
+
+    
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/body-pix@2.2.0/dist/body-pix.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>

@@ -1,0 +1,76 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div>
+        <h2 class="text-xl font-semibold mb-4 text-gray-700 dark:text-gray-300">Design Your Cover</h2>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2">Trip Title</label>
+            <input type="text" id="tripTitle" placeholder="e.g., Japan Summer 2024" 
+                class="w-full p-2 border rounded text-base focus:outline-none focus:ring-2 focus:ring-purple-500">
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2">Cover Image</label>
+            <input type="file" id="coverImage" accept="image/*" class="w-full p-2 border rounded text-base">
+            <p class="text-sm text-gray-500 mt-1">This image will appear in the center of your cover</p>
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2">Cover Color</label>
+            <input type="color" id="coverColorPicker" value="#F3F4F6" 
+                class="w-full h-10 cursor-pointer border rounded p-0">
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2">Font Style</label>
+            <select id="fontStyle" class="w-full p-2 border rounded text-base">
+                <option value="'Arial', sans-serif">Arial</option>
+                <option value="'Times New Roman', serif">Times New Roman</option>
+                <option value="'Courier New', monospace">Courier New</option>
+                <option value="'Georgia', serif">Georgia</option>
+                <option value="'Verdana', sans-serif">Verdana</option>
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2">Font Color</label>
+            <input type="color" id="fontColorPicker" value="#000000" 
+                class="w-full h-10 cursor-pointer border rounded p-0">
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2">Cover Design</label>
+            <select id="coverDesign" class="w-full p-2 border rounded text-base">
+                <option value="simple">Simple</option>
+                <option value="airplane">Airplane</option>
+                <option value="passport">Passport</option>
+                <option value="tickets">Tickets</option>
+                <option value="location-pin">Location Pin</option>
+            </select>
+        </div>
+
+    </div>
+    
+    <div>
+        <h2 class="text-xl font-semibold mb-4 text-gray-700 dark:text-gray-300">Cover Preview</h2>
+        <div class="flex justify-center">
+            <div class="relative">
+                <div class="spiral absolute left-0 top-0 h-full"></div>
+                <div id="coverPreview" class="notebook w-96 h-72 bg-gray-100 p-4 flex flex-col rounded-r-lg">
+                    <div class="flex-1 flex flex-col items-center justify-center border-2 border-gray-300 rounded p-4 bg-white" style="background-color: #F3F4F6;">
+                        <div class="w-56 h-32 mb-4 bg-gray-200 flex items-center justify-center rounded">
+                            <i class="fas fa-image text-gray-400 text-4xl"></i>
+                        </div>
+                        <div class="text-center">
+                            <div id="coverTitlePreview" class="font-semibold text-xl">Japan Summer 2024</div>
+                        </div>
+
+                        <div class="absolute bottom-0 right-0">
+                            <div id="sticker-container" class="sticker-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

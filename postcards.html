@@ -1,0 +1,102 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div>
+        <h2 class="text-xl font-semibold mb-4 text-gray-700 dark:text-gray-300">Create Digital Postcard</h2>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2">Select Photo</label>
+            <select id="postcardPhotoSelect" class="w-full p-2 border rounded text-base" >
+                <!-- <option value="">Choose a photo</option> -->
+                <option value="placeholder">No photos saved yet</option>
+            </select>
+            <p class="text-sm text-gray-500 mt-1">Or upload a new photo:</p>
+            <input type="file" id="postcardPhotoUpload" accept="image/*" class="w-full p-2 border rounded text-base mt-1">
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2">Location</label>
+            <input type="text" id="postcardLocation" placeholder="e.g., Kyoto, Japan" 
+                class="w-full p-2 border rounded text-base">
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2">Description <span class="text-sm text-gray-500">(max 20 words)</span></label>
+            <div class="relative">
+                <textarea id="postcardDescription" rows="3" placeholder="Describe this place" 
+                    class="w-full p-2 border rounded text-base"></textarea>
+                <div id="wordCount" class="text-xs text-gray-500 mt-1">0/20 words</div>
+                <button id="generateAIDescription" class="absolute top-0 right-0 m-1 bg-purple-600 text-white px-2 py-1 rounded hover:bg-purple-700 text-sm">
+                    <i class="fas fa-magic mr-1"></i>Generate with AI
+                </button>
+            </div>
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2">Your Feelings <span class="text-sm text-gray-500">(max 15 words)</span></label>
+            <textarea id="postcardFeelings" rows="3" placeholder="How did you feel at this place?" 
+                class="w-full p-2 border rounded text-base"></textarea>
+            <div id="feelingsWordCount" class="text-xs text-gray-500 mt-1">0/15 words</div>
+        </div>
+        
+        <!-- <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2">Animation Effects</label>
+            <div class="grid grid-cols-2 gap-2">
+                <button data-animation="none" class="animation-btn bg-white dark:bg-gray-700 p-2 border rounded hover:bg-gray-100 dark:hover:bg-gray-600 active">None</button>
+                <button data-animation="ripple" class="animation-btn bg-white dark:bg-gray-700 p-2 border rounded hover:bg-gray-100 dark:hover:bg-gray-600">Water Ripple</button>
+                <button data-animation="float" class="animation-btn bg-white dark:bg-gray-700 p-2 border rounded hover:bg-gray-100 dark:hover:bg-gray-600">Floating Elements</button>
+            </div>
+        </div> -->
+        
+        <div class="mb-4">
+            <label class="block text-gray-700 dark:text-gray-300 mb-2">Background Music</label>
+            <select id="backgroundMusic" class="w-full p-2 border rounded text-base">
+                <option value="none">No Music</option>
+                <option value="japan">Traditional Japanese</option>
+                <option value="relax">Relaxing Ambient</option>
+                <option value="adventure">Adventure Theme</option>
+            </select>
+        </div>
+        
+        <div class="mt-4">
+            <button id="savePostcard" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 disabled:opacity-50" disabled>
+                <i class="fas fa-save mr-2"></i>Save Postcard
+            </button>
+        </div>
+    </div>
+    
+    <div>
+        <h2 class="text-xl font-semibold mb-4 text-gray-700 dark:text-gray-300">Postcard Preview</h2>
+        <div id="postcardPreview" class="aspect-[3/2] relative overflow-hidden vintage-postcard">
+            <div class="postcard-title">POSTCARD</div>
+            <div class="flex h-full">
+                <div id="postcardImageContainer" class="w-1/2 bg-gray-200 flex items-center justify-center">
+                    <p class="text-gray-500">No image selected</p>
+                </div>
+                <div class="w-1/2 flex flex-col p-3 relative">
+                    <div class="absolute top-3 right-3 w-16 h-16">
+                        <div class="stamp-container">
+                            <div class="stamp-image"></div>
+                            <div class="postmark"></div>
+                        </div>
+                    </div>
+                    <div id="postcardQrCode" class="absolute bottom-2 right-2 w-12 h-12 opacity-70"></div>
+                    <div class="absolute top-12 left-3 right-3">
+                        <h3 id="postcardLocationDisplay" class="text-lg font-semibold">Location</h3>
+                        <p id="postcardDescriptionDisplay" class="text-sm text-gray-700 mt-1">Description will appear here</p>
+                        <p id="postcardFeelingsDisplay" class="text-sm italic text-gray-700 mt-2">Your feelings will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="aiGenerating" class="hidden mt-4 p-3 bg-blue-50 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 rounded">
+            <div class="flex items-center">
+                <div class="loading mr-3"></div>
+                <p>Generating AI description...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ML Model for Background Removal -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/body-pix@2.2.0/dist/body-pix.min.js"></script>
