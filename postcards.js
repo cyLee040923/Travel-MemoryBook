@@ -271,58 +271,6 @@ document.getElementById('postcardLocation').addEventListener('input', function()
 });
 
 
-
-// Generate AI description
-// generateAIDescription.addEventListener('click', async () => {
-//     console.log('Generating AI description...');
-//     const location = postcardLocation.value;
-//     if (!location) {
-//         alert('Please enter a location first');
-//         return;
-//     }
-    
-//     // Show loading state
-//     aiGenerating.classList.remove('hidden');
-//     postcardDescriptionDisplay.textContent = 'Generating description...';
-    
-//     // In a real implementation, we would call Claude via Poe API
-//     // For this demo, we'll simulate an AI response
-//     setTimeout(() => {
-//         // Hardcoded responses for specific locations
-//         let description = '';
-//         const lowerLocation = location.toLowerCase();
-        
-//         if (lowerLocation.includes('tokyo')) {
-//             description = 'A vibrant metropolis where tradition meets futurism, Tokyo captivates with its neon-lit streets, ancient temples, and world-class cuisine.';
-//         } else if (lowerLocation.includes('kyoto')) {
-//             description = 'Kyoto, the cultural heart of Japan, enchants visitors with its 1,600+ Buddhist temples, serene gardens, and glimpses of geisha in the historic Gion district.';
-//         } else if (lowerLocation.includes('osaka')) {
-//             description = 'Known as "Japan\'s kitchen," Osaka delights with its street food, friendly locals, and vibrant nightlife centered around the lively Dotonbori district.';
-//         } else if (lowerLocation.includes('japan')) {
-//             description = 'A land of contrasts where ancient traditions harmonize with cutting-edge technology, Japan offers visitors an unforgettable blend of natural beauty, culinary excellence, and cultural treasures.';
-//         } else {
-//             description = `${location} offers travelers a remarkable blend of cultural experiences, breathtaking scenery, and unforgettable memories waiting to be made.`;
-//         }
-        
-//         // Update the postcard description input and preview
-//         postcardDescription.value = description;
-//         postcardDescriptionDisplay.textContent = description;
-        
-//         // Count words
-//         const words = description.trim().split(/\s+/).filter(word => word.length > 0).length;
-//         wordCount.textContent = `${words}/25 words`;
-        
-//         // Mark as AI-generated
-//         isAIGeneratedDescription = true;
-        
-//         // Hide loading state
-//         aiGenerating.classList.add('hidden');
-        
-//         // Enable save button
-//         updateSavePostcardButton();
-//     }, 2000);
-// });
-
 // Update save postcard button state
 function updateSavePostcardButton() {
     const descriptionWords = postcardDescription.value.trim().split(/\s+/).filter(word => word.length > 0).length;
